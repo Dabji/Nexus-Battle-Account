@@ -1,6 +1,6 @@
 # Idioma preferido de la interfaz
 
-Trazabilidad: HU-05 «Gestión de perfil y preferencias (Mi Cuenta)», CA-04 «Gestión de preferencias» ([Management #14](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/14)).
+Trazabilidad: HU-05 «Gestión de perfil y preferencias (Mi Cuenta)», CA-04 «Gestión de preferencias» ([Management #14](https://github.com/Dabji/Nexus-Battle-Management/issues/14)).
 
 ## Contrato
 

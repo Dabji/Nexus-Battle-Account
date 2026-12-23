@@ -6,8 +6,8 @@ Task: `HU-44.5 - Verificar panel, filtros, autorizacion y exportacion de usuario
 
 Management:
 
-- Task: Nexus-Battle-VI/Nexus-Battle-Management#127
-- Historia padre: Nexus-Battle-VI/Nexus-Battle-Management#38
+- Task: Dabji/Nexus-Battle-Management#127
+- Historia padre: Dabji/Nexus-Battle-Management#38
 - Requisito funcional: `RF-44`
 
 Esta evidencia verifica el incremento disponible en `Nexus-Battle-Account` sobre:
