@@ -1,6 +1,6 @@
 # HU-45.3 — Estadísticas del héroe preparado en el PDF
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#39, #135 y #140.
+Refs Dabji/Nexus-Battle-Management#39, #135 y #140.
 
 ## Auditoría y decisión de fuente
 
