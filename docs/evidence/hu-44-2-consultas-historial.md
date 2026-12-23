@@ -2,9 +2,9 @@
 
 Auditoría y validación: 2026-09-09.
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#38
+Refs Dabji/Nexus-Battle-Management#38
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#120
+Refs Dabji/Nexus-Battle-Management#120
 
 RF-44: CA-01 a CA-04, seguridad administrativa y no mutación. La exportación
 existente reutiliza exactamente los mismos criterios.
@@ -13,11 +13,11 @@ existente reutiliza exactamente los mismos criterios.
 
 Se leyeron AGENTS.md, CONTRIBUTING.md, README.md, docs/architecture.md y
 .github/CODEOWNERS. No hay ADR locales. Se consultaron
-[HU-44 #38](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/38),
-[Task #120](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/120)
+[HU-44 #38](https://github.com/Dabji/Nexus-Battle-Management/issues/38),
+[Task #120](https://github.com/Dabji/Nexus-Battle-Management/issues/120)
 y sus comentarios.
 
-La [auditoría del 5 de septiembre](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/120#issuecomment-5556701006)
+La [auditoría del 5 de septiembre](https://github.com/Dabji/Nexus-Battle-Management/issues/120#issuecomment-5556701006)
 dejaba pendiente la semántica temporal. **El prompt posterior del responsable
 aprueba registeredFrom/registeredTo opcionales, inclusivos, en UTC y combinados
 mediante AND. Esa ambigüedad queda resuelta.** HU-42 también está integrada.

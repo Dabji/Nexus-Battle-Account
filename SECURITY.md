@@ -1,49 +1,29 @@
-# Política de seguridad
+# 🔒 Política de seguridad / Security Policy
 
-## Alcance
+---
 
-Esta política cubre el código de `Nexus-Battle-Account`. Nexus Battles VI es un producto académico en desarrollo: no existe todavía una versión en producción con datos reales de usuarios.
+# 🇪🇸 Español
 
-## Versiones soportadas
+## Versiones
 
-| Versión | Estado                                                 |
-| ------- | ------------------------------------------------------ |
-| `0.1.x` | En desarrollo activo. Recibe correcciones de seguridad |
+| Versión              | Estado                                    |
+| -------------------- | ----------------------------------------- |
+| `main`               | Recibe correcciones, según disponibilidad |
+| Versiones anteriores | Sin soporte                               |
 
-## Reporte de vulnerabilidades
+**Account** es parte de un proyecto académico terminado. No hay un tiempo de respuesta garantizado.
 
-Las vulnerabilidades **no se reportan mediante Issues públicas ni Pull Requests**.
+## Reportar una vulnerabilidad
 
-Se utiliza el reporte privado de vulnerabilidades de GitHub, disponible en la pestaña _Security_ de este repositorio. Un reporte útil incluye:
+**No abras un issue público.** Usa el [reporte privado de GitHub](https://github.com/Dabji/Nexus-Battle-Account/security/advisories/new) e incluye:
 
-- Componente afectado y versión o commit.
-- Descripción del problema y su impacto.
-- Pasos reproducibles.
-- Configuración necesaria para reproducirlo.
+- Qué parte está afectada y en qué commit.
+- Los pasos para reproducirlo.
+- El impacto que tendría.
 
-El equipo propietario acusa recibo y coordina la corrección junto con los Scrum Masters. La divulgación se realiza después de que la corrección esté integrada.
+No adjuntes contraseñas, tokens ni datos de otras personas.
 
-## Controles activos en el repositorio
-
-- Grafo de dependencias y alertas de Dependabot.
-- Actualizaciones de seguridad de dependencias agrupadas y programadas.
-- Escaneo de secretos con protección de subida.
-- Análisis estático de código con CodeQL.
-- Revisión obligatoria del Code Owner antes de integrar en `main`.
-- Historial lineal y prohibición de forzar la subida o eliminar `main`.
-- Permisos de solo lectura por defecto para el token de los workflows.
-- Acciones de terceros fijadas por SHA de commit completo.
-- Aprobación requerida para ejecutar workflows de contribuciones externas.
-
-## Manejo de secretos
-
-- No se incorporan secretos, credenciales, tokens ni claves al repositorio.
-- La configuración sensible se entrega por variables de entorno. `.env` está ignorado por Git; `.env.example` documenta las variables sin valores reales.
-- La imagen de contenedor no incluye archivos de entorno ni credenciales.
-- No se utilizan claves de acceso de larga duración de AWS. Cuando se habilite el despliegue, la autenticación usará OIDC con credenciales de corta duración. `CognitoAuthenticationProvider` (HU-02) tampoco las necesita: `InitiateAuth` y `RespondToAuthChallenge` son operaciones sin firma en el modelo del SDK, igual que las usa un cliente público sin secreto desde un navegador.
-- La evidencia enlazada desde las Issues no debe contener secretos.
-
-## Consideraciones específicas del servicio
+## Particularidades de este repositorio
 
 - **Este servicio no almacena contraseñas ni secretos de autenticación.** El registro y la verificación de credenciales pertenecen al proveedor de identidad externo, detrás de `AuthenticationProviderPort` (verificación de contraseña y segundo factor, HU-02). **El alta tampoco es de este servicio**: ocurre en la pantalla del proveedor, y `POST /api/accounts` exige un sujeto ya verificado. Esa separación es deliberada y no debe romperse añadiendo un campo de contraseña al agregado.
 - **El cambio de contraseña (HU-05) se delega en el proveedor.** `POST /api/accounts/me/password` actúa sobre el testimonio de acceso de quien llama a través de `PasswordChangePort` (`ChangePassword` de Cognito), sin credenciales de AWS ni permiso IAM. La contraseña no se persiste, no se registra en la observabilidad y no aparece en ninguna respuesta; la política de complejidad la aplica el proveedor. `Account` y PostgreSQL siguen sin columnas, hashes ni campos de contraseña.
@@ -55,6 +35,18 @@ El equipo propietario acusa recibo y coordina la corrección junto con los Scrum
 - Los roles no se aceptan desde la petición de registro: toda cuenta nace con el rol base y solo un administrador puede elevarla.
 - La documentación interactiva OpenAPI permanece deshabilitada en producción salvo decisión explícita.
 
-## Identidad
+## Identidad y secretos
 
-La integración con un proveedor de identidad y con un directorio corporativo permanece pendiente de aprobación. Hasta entonces el sistema opera con un proveedor de identidad simulado y no almacena contraseñas propias. Ver `docs/adr/ADR-004-identity-directory.md` en Nexus-Battle-Infrastructure.
+- En desarrollo el servicio puede arrancar sin autenticación (`AUTH_MODE=disabled`) para que sea fácil probarlo. **En producción se niega a arrancar así**: exige verificar cada token contra Amazon Cognito.
+- La configuración sensible llega por variables de entorno. `.env` está ignorado por Git y los archivos de ejemplo no contienen valores reales.
+- Ninguna evidencia, registro o captura debe incluir contraseñas ni tokens.
+
+---
+
+---
+
+# 🇺🇸 English
+
+Only `main` receives fixes, on a best-effort basis: this is a finished academic project.
+
+**Please do not open a public issue for a vulnerability.** Use GitHub's [private report](https://github.com/Dabji/Nexus-Battle-Account/security/advisories/new) with the affected component and commit, the steps to reproduce it and its impact. Do not attach passwords, tokens or other people's data.

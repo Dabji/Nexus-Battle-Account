@@ -16,9 +16,9 @@ contrato HTTP, errores 400, matriz CA-01 a CA-04 y todos los resultados finales.
 El resto de este documento conserva la auditoría histórica del 5 de septiembre;
 sus referencias a filtros pendientes describen esa fecha, no el estado actual.
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#38
+Refs Dabji/Nexus-Battle-Management#38
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#120
+Refs Dabji/Nexus-Battle-Management#120
 
 ## Alcance y base auditada
 
@@ -33,8 +33,8 @@ terminada HU-44 ni la totalidad de HU-44.2.
   `f873f0364af73c7dacb7b20555f85d9e281ee9e1`, árbol limpio.
 - Entorno: Node `24.18.0`, npm `11.16.0`, Docker Server `29.4.0`.
 
-Se consultaron la [HU padre #38](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/38),
-la [Task #120](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/120)
+Se consultaron la [HU padre #38](https://github.com/Dabji/Nexus-Battle-Management/issues/38),
+la [Task #120](https://github.com/Dabji/Nexus-Battle-Management/issues/120)
 y su comentario de evidencia. CA-03 exige filtro por fecha, pero no especifica
 modalidad, límites, zona horaria ni interpretación por día. El comentario no añade
 una decisión funcional al respecto. Se conserva ese pendiente.

@@ -1,6 +1,6 @@
 # Arquitectura de Nexus-Battle-Account
 
-Documento técnico del servicio. La arquitectura del sistema completo, los ADR y los diagramas viven en [Nexus-Battle-Infrastructure](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure).
+Documento técnico del servicio. La arquitectura del sistema completo, los ADR y los diagramas viven en [Nexus-Battle-Infrastructure](https://github.com/Dabji/Nexus-Battle-Infrastructure).
 
 ## Bounded context
 
