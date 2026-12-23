@@ -1,14 +1,14 @@
 # Evidencia HU-45.5 — Privacidad y portabilidad
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#39, #135 y #140.
+Refs Dabji/Nexus-Battle-Management#39, #135 y #140.
 
 ## Alcance y fuentes de verdad
 
 Actualización del 2026-09-09 para integrar Statistics en HU-45.3. Sustituye el diagnóstico del 2026-09-05 que mantenía CA-04 bloqueado por ausencia de fuente.
 
-- [HU-45 / RF-45 #39](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/39): consulta propia, JSON, XML, PDF con cuatro categorías y aislamiento.
-- [HU-45.3 #135](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/135): PDF, fuentes del mismo titular, secciones vacías y ausencia de mutaciones.
-- [HU-45.5 #140](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/140): verificación y evidencia reproducible.
+- [HU-45 / RF-45 #39](https://github.com/Dabji/Nexus-Battle-Management/issues/39): consulta propia, JSON, XML, PDF con cuatro categorías y aislamiento.
+- [HU-45.3 #135](https://github.com/Dabji/Nexus-Battle-Management/issues/135): PDF, fuentes del mismo titular, secciones vacías y ausencia de mutaciones.
+- [HU-45.5 #140](https://github.com/Dabji/Nexus-Battle-Management/issues/140): verificación y evidencia reproducible.
 
 Las tres issues se consultaron abiertas. No se cambió su estado. La auditoría y el contrato están en [HU-45.3 — Statistics](hu-45-3-estadisticas-player-inventory.md).
 
@@ -96,6 +96,6 @@ Produce `.tmp/hu-45-5/ana.{json,xml,pdf}`, `beatriz.{json,xml,pdf}`, `statistics
 
 Esta ejecución verifica Account y su contrato HTTP. No ejecuta el portal Web, Cognito real ni servicios remotos desplegados. Las capturas del portal de #140 deben conservar su evidencia en Nexus-Battle-Web; estas pruebas no se presentan como capturas del portal. Player-Inventory fue auditado sin modificaciones y sus datos no se consultaron por base de datos.
 
-Esta verificación no certifica cumplimiento integral de RNF-11 ni resuelve los pendientes de consentimiento/publicación/aceptación ADR-014 registrados históricamente en [EN-011 #197](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197). No se añaden esos requisitos al incremento.
+Esta verificación no certifica cumplimiento integral de RNF-11 ni resuelve los pendientes de consentimiento/publicación/aceptación ADR-014 registrados históricamente en [EN-011 #197](https://github.com/Dabji/Nexus-Battle-Management/issues/197). No se añaden esos requisitos al incremento.
 
 **Veredicto A: HU-45 técnicamente completa y lista para PR final en el alcance Account verificado.** CA-01 a CA-05 pasan y el bloqueo de fuente Statistics queda resuelto. Se conservan los límites de ambiente indicados, sin declarar aceptación formal de producto. No se ejecutaron commit, push, PR, merge ni cierres de Management.
