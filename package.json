@@ -20,13 +20,13 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "jest",
-    "test:unit": "jest --selectProjects unit",
-    "test:integration": "jest --selectProjects integration",
-    "test:coverage": "jest --coverage",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects unit",
+    "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects integration",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "migrate": "node dist/infrastructure/persistence/migrate.js",
     "migrate:dev": "ts-node src/infrastructure/persistence/migrate.ts",
-    "test:db": "jest --config jest.db.config.ts --coverage"
+    "test:db": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.db.config.ts --coverage"
   },
   "dependencies": {
     "@aws-sdk/client-cognito-identity-provider": "3.1194.0",
